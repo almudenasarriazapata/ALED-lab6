@@ -19,23 +19,15 @@
 			href="baja.html">Baja</a> <a href="consulta.html">Consulta</a>
 	</nav>
 	<section>
-		<h1>Inicio</h1>
-		<table>
-			<tr>
-				<td><article>
-						<p>Bienvenidos a nuestra página de gestión hospitalaria.
-						<p>
-						<p>Aquí podrás dar de alta y de baja a los pacientes.
-						<p>
-					</article></td>
-				<td><aside>
-						<img src="imagen1.png"
-     onmouseout="this.src='imagen1.png'"
-     onmouseover="this.src='imagen2.png'"
-     onclick="this.src='imagen3.png'">
-					</aside></td>
-			</tr>
-		</table>
+		<h1>Baja</h1>
+		<form action="baja" method="post">
+			<select name="dni">
+				<option value="12345678Z">Ana García</option>
+				<option value="00000000T">Carlos López</option>
+				<option value="22222222J">JJ Imbroda</option>
+				<option value="11111111H">Wakaso Marichalar</option>
+			</select>
+		</form>
 	</section>
 	<footer>
 		<address>
