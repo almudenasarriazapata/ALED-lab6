@@ -4,6 +4,37 @@
 <meta charset="UTF-8">
 <title>Alta de pacientes</title>
 <link rel="stylesheet" href="estilos.css">
+<script type="text/javascript">
+function validar() {
+    let numero, letra, letras, formato;
+
+    letras = "TRWAGMYFPDXBNJZSQVHLCKET";
+    formato = /^\d{8}[a-zA-Z]$/;
+
+    const campoDni = document.forms["formulario"]["dni"];
+    const dni = campoDni.value.trim().toUpperCase();
+
+    if (formato.test(dni)) {
+
+        numero = dni.substr(0, dni.length-1);
+        letra = dni.substr(dni.length-1, 1);
+
+        numero = numero % 23;
+        letras = letras.substring(numero, numero+1);
+
+        if (letras != letra) {
+            alert("Letra errónea");
+            return false;
+        } else {
+            return true;
+        }
+
+    } else {
+        alert("Formato erróneo");
+        return false;
+    }
+}
+</script>
 </head>
 <body>
 	<header>
@@ -20,14 +51,14 @@
 	</nav>
 	<section>
 		<h1>Alta</h1>
-		<form action="alta" method="POST" name="formulario">
-    Nombre: <input type="text" name="nombre"><br>
-    Apellidos: <input type="text" name="apellidos"><br>
-    DNI: <input type="text" name="dni"><br>
-    <input type="submit" value="Enviar"><br>
-</form>
+		<form action="alta" method="POST" name="formulario" onsubmit="return validar()">
+			Nombre: <input type="text" name="nombre"><br> Apellidos:
+			<input type="text" name="apellidos"><br> DNI: <input
+				type="text" name="dni"><br> <input type="submit"
+				value="Enviar"><br>
+		</form>
 	</section>
-	
+
 	<footer>
 		<address>
 			<a href="mailto:almudena.sarriazapata@alumnos.upm.es"> Almudena
